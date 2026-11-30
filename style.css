@@ -177,16 +177,16 @@ header h1 {
 }
 
 /* 3. Video Player View */
-#player-view {
-  padding: 0;
 }
 
-iframe {
+.player-wrapper iframe {
+  position: absolute;
+  top: -52px; /* Pushes Google Drive's top bar out of view */
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 52px); /* Extends bottom so controls stay visible */
   border: none;
   background: #000;
-  display: block;
 }
 
 .video-meta {
