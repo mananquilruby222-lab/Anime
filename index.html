@@ -168,14 +168,15 @@
     }
 
     function playEpisode(epIndex) {
-      const episode = selectedShow.episodes[epIndex];
-      document.getElementById('playing-title').textContent = `${selectedShow.title} - ${episode.title}`;
-      document.getElementById('playing-desc').textContent = selectedShow.description;
+  const episode = selectedShow.episodes[epIndex];
+  document.getElementById('playing-title').textContent = `${selectedShow.title} - ${episode.title}`;
+  document.getElementById('playing-desc').textContent = selectedShow.description;
 
-      // Builds the full Google Drive preview link from your File ID
-      videoPlayer.src = `https://google.com{episode.videoUrl}/preview`;
-      switchView('player', episode.title);
-    }
+  // Builds the full Google Drive preview link from your File ID
+  videoPlayer.src = `https://google.com{episode.videoUrl}/preview`;
+  switchView('player', episode.title);
+}
+
 
     function goBack() {
       if (currentView === 'player') {
