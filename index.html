@@ -28,21 +28,20 @@
   </section>
 
   <!-- VIEW 3: STREAMING PLAYER -->
-  <section id="player-view" class="view">
-    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;">
-      <iframe 
-        id="video-player" 
-        style="width: 100%; height: 100%; border: none;" 
-        allow="autoplay; fullscreen" 
-        allowfullscreen>
-      </iframe>
-    </div>
+<section id="player-view" class="view">
+  <div class="player-wrapper">
+    <iframe 
+      id="video-player" 
+      allow="autoplay; fullscreen" 
+      allowfullscreen>
+    </iframe>
+  </div>
 
-    <div class="video-meta">
-      <h2 id="playing-title">Episode Title</h2>
-      <p id="playing-desc">Show description...</p>
-    </div>
-  </section>
+  <div class="video-meta">
+    <h2 id="playing-title">Episode Title</h2>
+    <p id="playing-desc">Show description...</p>
+  </div>
+</section>
 
   <script>
     const catalog = [
