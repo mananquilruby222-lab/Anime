@@ -173,7 +173,7 @@ function playEpisode(epIndex) {
   document.getElementById('playing-desc').textContent = selectedShow.description;
 
   // Fixed: Added drive., /file/d/, and the $ sign before {episode.videoUrl}
-  videoPlayer.src = "https://google.com" + episode.videoUrl + "/preview";
+  videoPlayer.src = `https://google.com{episode.videoUrl}/preview`;
 
   switchView('player', episode.title);
 }
