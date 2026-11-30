@@ -172,7 +172,8 @@ function playEpisode(epIndex) {
   document.getElementById('playing-title').textContent = selectedShow.title + " - " + episode.title;
   document.getElementById('playing-desc').textContent = selectedShow.description;
 
-  videoPlayer.src = "https://google.com" + episode.videoUrl + "/preview";
+  const host = "https://" + "drive" + ".google.com" + "/file/d/";
+  videoPlayer.src = host + episode.videoUrl + "/preview";
   switchView('player', episode.title);
 }
 
