@@ -28,7 +28,7 @@
   </section>
 
   <!-- VIEW 3: STREAMING PLAYER -->
-  <!-- VIEW 3: STREAMING PLAYER -->
+    <!-- VIEW 3: STREAMING PLAYER -->
   <section id="player-view" class="view">
     <div class="player-box">
       <iframe 
@@ -43,6 +43,7 @@
       <p id="playing-desc">Show description...</p>
     </div>
   </section>
+
 
   <script>
     const catalog = [
@@ -171,11 +172,12 @@ function playEpisode(epIndex) {
   const episode = selectedShow.episodes[epIndex];
   document.getElementById('playing-title').textContent = selectedShow.title + " - " + episode.title;
   document.getElementById('playing-desc').textContent = selectedShow.description;
-
+  
   const host = "https://" + "drive" + ".google.com" + "/file/d/";
   videoPlayer.src = host + episode.videoUrl + "/preview";
   switchView('player', episode.title);
 }
+
 
 
     function goBack() {
