@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121212" />
+  <title>Re:Con</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Android App Bar -->
+  <header>
+    <button id="back-btn" onclick="goBack()">←</button>
+    <h1 id="header-title">StreamBox</h1>
+  </header>
+
+  <!-- VIEW 1: THUMBNAILS -->
+  <main id="home-view" class="view active">
+    <div class="grid" id="thumbnail-grid"></div>
+  </main>
+
+  <!-- VIEW 2: EPISODES -->
+  <section id="episodes-view" class="view">
+    <div class="show-banner" id="show-banner"></div>
+    <h3 class="section-heading">Episodes</h3>
+    <div class="episode-list" id="episode-list"></div>
+  </section>
+
+  <!-- VIEW 3: STREAMING PLAYER -->
+  <section id="player-view" class="view">
+    <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;">
+      <iframe 
+        id="video-player" 
+        style="width: 100%; height: 100%; border: none;" 
+        allow="autoplay; fullscreen" 
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="video-meta">
+      <h2 id="playing-title">Episode Title</h2>
+      <p id="playing-desc">Show description...</p>
+    </div>
+  </section>
+
+  <script>
+    const catalog = [
+      {
+        id: 1,
+        title: "Witch Potion",
+        description: "Deep within the forest, a cozy and rather cluttered cottage sits on the lakeshore, housing a mysterious, feared witch. In truth, she is a lovely young woman named Rose, who has learned the art of potion-making from her wise grandmother. Rose cherishes her tucked-away life, yet there is a longing in her heart—for a handsome knight she once saw, Sir Harij Azm. For four years, Rose's feelings for Harij have lingered, but she can never act on them; witches live outside of human affairs and belong to no country or man. So, when Harij suddenly appears on her doorstep looking for a love potion, Rose is both surprised and heartbroken. Although another woman has captured the noble knight's heart, Rose decides to help him. But before crafting the potion, Rose sends Harij on a series of ridiculous quests for each ingredient, hoping to delay the inevitable and savor their fleeting time together.",
+        thumbnail: "assets/witchThumb.jpeg",
+        episodes: [
+          {
+            title: "Episode 1: Witch Potion",
+            duration: "24:00",
+            videoUrl: "1oHTpJ7ZNOjDYXEVG_XPpVawP6dKTgna7"
+          },
+          {
+            title: "Episode 2: Witch Potion",
+            duration: "24:00",
+            videoUrl: "PASTE_EP2_ID_HERE"
+          },
+          {
+            title: "Episode 3: Witch Potion",
+            duration: "24:00",
+            videoUrl: "PASTE_EP3_ID_HERE"
+          },
+          {
+            title: "Episode 4: Witch Potion",
+            duration: "24:00",
+            videoUrl: "PASTE_EP4_ID_HERE"
+          },
+          {
+            title: "Episode 5: Witch Potion",
+            duration: "24:00",
+            videoUrl: "PASTE_EP5_ID_HERE"
+          },
+          {
+            title: "Episode 6: Witch Potion",
+            duration: "24:00",
+            videoUrl: "PASTE_EP6_ID_HERE"
+          },
+          {
+            title: "Episode 7: Witch Potion",
+            duration: "24:00",
+            videoUrl: "PASTE_EP7_ID_HERE"
+          },
+          {
+            title: "Episode 8: Witch Potion",
+            duration: "24:00",
+            videoUrl: "PASTE_EP8_ID_HERE"
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Your Name [Movie]",
+        description: "Mitsuha Miyamizu, a high school girl, yearns to live the life of a boy in the bustling city of Tokyo—a dream that stands in stark contrast to her present life in the countryside. Meanwhile in the city, Taki Tachibana lives a busy life as a high school student while juggling his part-time job and hopes for a future in architecture. One day, Mitsuha awakens in a room that is not her own and suddenly finds herself living the dream life in Tokyo—but in Taki's body! Elsewhere, Taki finds himself living Mitsuha's life in the humble countryside. In pursuit of an answer to this strange phenomenon, they begin to search for one another. Kimi no Na wa. revolves around Mitsuha and Taki's actions, which begin to have a dramatic impact on each other's lives, weaving them into a fabric held together by fate and circumstance.",
+        thumbnail: "assets/yournamethumb.webp",
+        episodes: [
+          {
+            title: "Your Name Full Movie",
+            duration: "160mins",
+            videoUrl: "PASTE_YOUR_NAME_ID_HERE"
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "A Silent Voice [Movie]",
+        description: "A young man seeks redemption after bullying a deaf girl during his elementary school years.",
+        thumbnail: "assets/silentthumb.jpg",
+        episodes: [
+          {
+            title: "A Silent Voice - Full Movie",
+            duration: "2:10:00",
+            videoUrl: "PASTE_SILENT_VOICE_ID_HERE"
+          }
+        ]
+      }
+    ];
+
+    let currentView = 'home';
+    let selectedShow = null;
+
+    const homeView = document.getElementById('home-view');
+    const episodesView = document.getElementById('episodes-view');
+    const playerView = document.getElementById('player-view');
+    const backBtn = document.getElementById('back-btn');
+    const headerTitle = document.getElementById('header-title');
+    const videoPlayer = document.getElementById('video-player');
+
+    function renderThumbnails() {
+      const grid = document.getElementById('thumbnail-grid');
+      grid.innerHTML = catalog.map(show => `
+        <div class="card" onclick="openShow(${show.id})">
+          <img src="${show.thumbnail}" alt="${show.title}" loading="lazy" />
+          <div class="card-title">${show.title}</div>
+        </div>
+      `).join('');
+    }
+
+    function openShow(showId) {
+      selectedShow = catalog.find(s => s.id === showId);
+      if (!selectedShow) return;
+
+      document.getElementById('show-banner').innerHTML = `
+        <img src="${selectedShow.thumbnail}" alt="${selectedShow.title}" />
+        <div class="show-info">
+          <h2>${selectedShow.title}</h2>
+          <p>${selectedShow.description}</p>
+        </div>
+      `;
+
+      document.getElementById('episode-list').innerHTML = selectedShow.episodes.map((ep, idx) => `
+        <div class="episode-item" onclick="playEpisode(${idx})">
+          <div class="ep-details">
+            <h3>${ep.title}</h3>
+            <span>Duration: ${ep.duration}</span>
+          </div>
+          <div class="play-icon">▶</div>
+        </div>
+      `).join('');
+
+      switchView('episodes', selectedShow.title);
+    }
+
+    function playEpisode(epIndex) {
+      const episode = selectedShow.episodes[epIndex];
+      document.getElementById('playing-title').textContent = `${selectedShow.title} - ${episode.title}`;
+      document.getElementById('playing-desc').textContent = selectedShow.description;
+
+      // Builds the full Google Drive preview link from your File ID
+      videoPlayer.src = `https://google.com{episode.videoUrl}/preview`;
+      switchView('player', episode.title);
+    }
+
+    function goBack() {
+      if (currentView === 'player') {
+        videoPlayer.src = "";
+        switchView('episodes', selectedShow.title);
+      } else if (currentView === 'episodes') {
+        switchView('home', 'StreamBox');
+      }
+    }
+
+    function switchView(viewName, title) {
+      homeView.classList.remove('active');
+      episodesView.classList.remove('active');
+      playerView.classList.remove('active');
+
+      currentView = viewName;
+      headerTitle.textContent = title;
+
+      if (viewName === 'home') {
+        homeView.classList.add('active');
+        backBtn.style.display = 'none';
+      } else if (viewName === 'episodes') {
+        episodesView.classList.add('active');
+        backBtn.style.display = 'block';
+      } else if (viewName === 'player') {
+        playerView.classList.add('active');
+        backBtn.style.display = 'block';
+      }
+    }
+
+    // Start the app
+    renderThumbnails();
+    backBtn.style.display = 'none';
+  </script>
+</body>
+</html>
