@@ -184,22 +184,25 @@ header h1 {
 .player-box {
   position: relative;
   width: 100%;
-  height: 70vh;
-  min-height: 360px;
+  aspect-ratio: 16 / 9;
   background: #000;
   overflow: hidden;
 }
 
 .player-box iframe {
   position: absolute;
-  top: -52px;
+  top: 0;
   left: 0;
-  width: 100%;
-  height: calc(100% + 52px);
+  /* Makes Google Drive think it is on a wider screen so controls become tiny */
+  width: 166.67%;
+  height: 166.67%;
+  /* Shrinks those controls down to mobile size */
+  transform: scale(0.6);
+  transform-origin: 0 0;
   border: none;
   background: #000;
-  display: block;
 }
+
 
 .video-meta {
   padding: 16px;
