@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#121212" />
+  <title>Re:Con</title>
+  <link rel="stylesheet" href="anime.css" />
+</head>
+<body>
+
+  <!-- Top Android App Bar -->
+  <header>
+    <button id="back-btn" onclick="goBack()">←</button>
+    <h1 id="header-title">Re:Con</h1>
+    
+ <div id="search-container">
+  <input
+    type="search"
+    id="show-search"
+    placeholder="Search anime or K-drama..."
+    autocomplete="off"
+    oninput="renderThumbnails()"
+  />
+</div>
+  </header>
+
+  <!-- VIEW 1: THUMBNAILS -->
+  <main id="home-view" class="view active">
+    
+  <div class="category-tabs">
+    <button class="category-tab active" data-category="Anime" onclick="setCategory('Anime')">
+      Anime
+    </button>
+    
+    <button class="category-tab" data-category="K-Drama" onclick="setCategory('K-Drama')">
+      K-Drama
+    </button>
+  </div>
+
+  <div class="grid" id="thumbnail-grid"></div>
+</main>
+
+  <!-- VIEW 2: EPISODES -->
+  <section id="episodes-view" class="view">
+    <div class="show-banner" id="show-banner"></div>
+    <h3 class="section-heading">Episodes</h3>
+    <div class="episode-list" id="episode-list"></div>
+  </section>
+
+  <!-- VIEW 3: STREAMING PLAYER -->
+  <section id="player-view" class="view">
+    <div class="player-box" id="player-box">
+      <iframe id="video-player" allow="autoplay"></iframe>
+      <button id="custom-fs-btn" onclick="toggleCustomFullscreen()">⛶</button>
+    </div>
+
+    <div class="video-meta">
+      <h2 id="playing-title">Episode Title</h2>
+      <p id="playing-desc">Show description...</p>
+    </div>
+  </section>
+<script src="anime.js"></script>
+</body>
+</html>

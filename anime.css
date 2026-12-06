@@ -1,0 +1,313 @@
+/* Android Material Dark Theme */
+:root {
+  --bg-color: #121212;
+  --surface-color: #1e1e1e;
+  --primary-color: #bb86fc;
+  --text-primary: #ffffff;
+  --text-secondary: #b3b3b3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  padding-bottom: 24px;
+}
+
+/* Top App Bar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--surface-color);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+#back-btn {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 22px;
+  cursor: pointer;
+  display: none;
+  padding: 4px 8px;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* Views */
+.view {
+  display: none;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+.view.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 1. Thumbnails Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.card {
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.card-title {
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 2. Episodes List */
+.show-banner {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 20px;
+  background: var(--surface-color);
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.show-banner img {
+  width: 90px;
+  height: 130px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.show-info h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.show-info p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.section-heading {
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.episode-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--surface-color);
+  padding: 14px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.episode-item:active {
+  background-color: #2c2c2c;
+}
+
+.ep-details h3 {
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.ep-details span {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.play-icon {
+  color: var(--primary-color);
+  font-size: 20px;
+}
+
+#custom-fs-btn {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+  z-index: 20;
+
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Keeps scale(0.6) active when .player-box is fullscreen */
+.player-box:fullscreen,
+.player-box:-webkit-full-screen {
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: unset;
+}
+
+/* 3. Video Player View */
+#player-view {
+  padding: 0;
+}
+
+.player-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+
+.player-box iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Makes Google Drive think it is on a wider screen so controls become tiny */
+  width: 166.67%;
+  height: 166.67%;
+  /* Shrinks those controls down to mobile size */
+  transform: scale(0.6);
+  transform-origin: 0 0;
+  border: none;
+  background: #000;
+}
+
+
+.video-meta {
+  padding: 16px;
+}
+
+.video-meta h2 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.video-meta p {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.category-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.category-tab {
+  border: 1px solid #444;
+  border-radius: 20px;
+  padding: 8px 18px;
+  background: #222;
+  color: #fff;
+  cursor: pointer;
+}
+
+.category-tab.active {
+  background: #fff;
+  color: #111;
+}
+.search-container {
+  padding: 10px 16px 16px;
+}
+
+#show-search {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid #444;
+  border-radius: 12px;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  outline: none;
+}
+
+#show-search::placeholder {
+  color: #aaa;
+}
+
+#show-search:focus {
+  border-color: #888;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  padding: 20px 8px;
+  color: #aaa;
+  text-align: center;
+}
+@keyframes searchFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card {
+  animation: searchFadeIn 0.3s ease-out both;
+}
